@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.titulo }} - Meu Portfólio</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; line-height: 1.7; background-color: #f4f4f9; color: #333; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { margin-bottom: 10px; color: #222; }
+        .data { font-size: 0.9rem; color: #666; margin-bottom: 20px; display: block; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .conteudo { margin-bottom: 30px; white-space: pre-line; }
+        .btn-voltar { display: inline-block; padding: 8px 14px; background: #555; color: #fff; text-decoration: none; border-radius: 4px; }
+        .btn-voltar:hover { background: #333; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{ post.titulo }}</h1>
+            <span class="data">Publicado em {{ post.criado_em|date:"d/m/Y H:i" }}</span>
+        </header>
+
+        <main>
+            <div class="conteudo">
+                {{ post.conteudo }}
+            </div>
+            <a href="{% url 'post_list' %}" class="btn-voltar">← Voltar para todas as postagens</a>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 - Meu Portfólio</p>
+        </footer>
+    </div>
+</body>
+</html>
