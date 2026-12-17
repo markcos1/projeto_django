@@ -17,14 +17,21 @@
 </head>
 <body>
     <div class="container">
-        <article>
+        <header>
             <h1>{{ post.titulo }}</h1>
             <span class="data">Publicado em {{ post.criado_em|date:"d/m/Y H:i" }}</span>
+        </header>
+
+        <main>
             <div class="conteudo">
                 {{ post.conteudo }}
             </div>
             <a href="{% url 'post_list' %}" class="btn-voltar">← Voltar para todas as postagens</a>
-        </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 - Meu Portfólio</p>
+        </footer>
     </div>
 </body>
 </html>
