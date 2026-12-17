@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio - Postagens</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; background-color: #f4f4f9; color: #333; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        header { margin-bottom: 30px; text-align: center; }
+        .post-card { background: #fff; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .post-card h2 { margin-bottom: 10px; }
+        .post-card h2 a { text-decoration: none; color: #0056b3; }
+        .post-card h2 a:hover { text-decoration: underline; }
+        .data { font-size: 0.85rem; color: #666; margin-bottom: 12px; display: block; }
+        .btn-ler { display: inline-block; margin-top: 10px; padding: 8px 14px; background: #0056b3; color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem; }
+        .btn-ler:hover { background: #003d82; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Meu Portfólio</h1>
+            <p>Últimas postagens publicadas</p>
+        </header>
+
+        <main>
+            {% for post in posts %}
+                <article class="post-card">
+                    <h2>
+                        <a href="{% url 'post_detail' post.slug %}">{{ post.titulo }}</a>
+                    </h2>
+                    <span class="data">Publicado em {{ post.criado_em|date:"d/m/Y" }}</span>
+                    <p>{{ post.conteudo|truncatewords:30 }}</p>
+                    <a href="{% url 'post_detail' post.slug %}" class="btn-ler">Ler postagem completa</a>
+                </article>
+            {% empty %}
+                <div class="post-card">
+                    <p>Nenhuma postagem publicada ainda.</p>
+                </div>
+            {% endfor %}
+        </main>
+    </div>
+</body>
+</html>
